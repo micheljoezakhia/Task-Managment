@@ -1,0 +1,517 @@
+/* ===============================
+   PERFORMANCE APPRAISAL STYLES
+   Professional A4 Print-Ready Layout
+================================ */
+
+/* ===============================
+   SCREEN STYLES
+================================ */
+.print-container {
+  background: white;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+}
+
+/* Page break utilities */
+.page-break-avoid {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.page-break-before {
+  break-before: page;
+  page-break-before: always;
+}
+
+.page-break-after {
+  break-after: page;
+  page-break-after: always;
+}
+
+/* ===============================
+   PRINT MEDIA QUERIES
+   Optimized for A4 (210mm × 297mm)
+================================ */
+@media print {
+  /* ========== PAGE SETUP ========== */
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
+
+  /* Force A4 dimensions */
+  html {
+    width: 210mm;
+    height: 297mm;
+  }
+
+  body {
+    width: 210mm;
+    height: 297mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color-adjust: exact;
+  }
+
+  /* ========== REMOVE UI CHROME ========== */
+  /* Hide all non-printable elements */
+  button,
+  .print\:hidden,
+  nav,
+  aside,
+  header:not(.print-keep),
+  footer:not(.print-keep),
+  [role="navigation"],
+  [role="banner"],
+  [role="complementary"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* ========== LAYOUT ADJUSTMENTS ========== */
+  /* Remove outer padding and margins */
+  .p-6,
+  .px-6,
+  .py-6 {
+    padding: 0 !important;
+  }
+
+  .m-6,
+  .mx-6,
+  .my-6 {
+    margin: 0 !important;
+  }
+
+  /* Full width for print container */
+  .print-container,
+  .max-w-6xl,
+  .max-w-7xl,
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* ========== CARD & BORDER ADJUSTMENTS ========== */
+  /* Remove shadows and adjust borders for print */
+  .shadow,
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg {
+    box-shadow: none !important;
+  }
+
+  /* Keep essential borders but make them printer-friendly */
+  .border {
+    border-color: #000 !important;
+    border-width: 0.5pt !important;
+  }
+
+  .border-t {
+    border-top-color: #000 !important;
+    border-top-width: 0.5pt !important;
+  }
+
+  .border-b {
+    border-bottom-color: #000 !important;
+    border-bottom-width: 0.5pt !important;
+  }
+
+  .border-l {
+    border-left-color: #000 !important;
+    border-left-width: 0.5pt !important;
+  }
+
+  .border-r {
+    border-right-color: #000 !important;
+    border-right-width: 0.5pt !important;
+  }
+
+  /* ========== SPACING OPTIMIZATION ========== */
+  /* Reduce vertical spacing to fit content */
+  .space-y-6 > * + * {
+    margin-top: 6pt !important;
+  }
+
+  .space-y-4 > * + * {
+    margin-top: 4pt !important;
+  }
+
+  .space-y-3 > * + * {
+    margin-top: 3pt !important;
+  }
+
+  .space-y-2 > * + * {
+    margin-top: 2pt !important;
+  }
+
+  /* Reduce gaps in grids */
+  .gap-6 {
+    gap: 6pt !important;
+  }
+
+  .gap-4 {
+    gap: 4pt !important;
+  }
+
+  .gap-3 {
+    gap: 3pt !important;
+  }
+
+  .gap-2 {
+    gap: 2pt !important;
+  }
+
+  /* ========== TYPOGRAPHY ========== */
+  /* Optimize font sizes for print */
+  body,
+  .text-base {
+    font-size: 9pt !important;
+    line-height: 1.3 !important;
+  }
+
+  .text-xs {
+    font-size: 7pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .text-sm {
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .text-lg {
+    font-size: 11pt !important;
+    line-height: 1.3 !important;
+  }
+
+  .text-xl {
+    font-size: 12pt !important;
+    line-height: 1.3 !important;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    margin-top: 0 !important;
+    margin-bottom: 3pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* ========== PAGE BREAK CONTROL ========== */
+  /* Prevent page breaks in critical sections */
+  .page-break-avoid,
+  table,
+  tr,
+  .grid,
+  .rounded-md,
+  .border,
+  .card-content > div {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Specific elements that must stay together */
+  .print-ratings-table,
+  .print-ratings-table > *,
+  .grid[style*="grid-template-columns"] {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Keep rating rows together */
+  .grid[style*="180px repeat"] {
+    break-inside: avoid !important;
+  }
+
+  /* Section headers should stick with content */
+  .font-semibold {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* ========== IMAGES & LOGOS ========== */
+  img {
+    max-height: 35pt !important;
+    max-width: 100% !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* ========== BACKGROUNDS & COLORS ========== */
+  /* Ensure backgrounds print correctly */
+  .bg-gray-50,
+  .bg-gray-100 {
+    background-color: #f9f9f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bg-white {
+    background-color: white !important;
+  }
+
+  /* Text colors */
+  .text-gray-500 {
+    color: #666 !important;
+  }
+
+  .text-gray-700 {
+    color: #333 !important;
+  }
+
+  .text-gray-800 {
+    color: #1a1a1a !important;
+  }
+
+  /* ========== TABLE & GRID FIXES ========== */
+  /* Ensure tables and grids render properly */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  td, th {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Grid columns maintain size */
+  .grid-cols-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .grid-cols-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* ========== SPECIFIC COMPONENT FIXES ========== */
+  /* Card padding optimization */
+  .card-content,
+  [class*="CardContent"] {
+    padding: 6pt !important;
+  }
+
+  .card-header,
+  [class*="CardHeader"] {
+    padding: 6pt !important;
+    padding-bottom: 4pt !important;
+  }
+
+  /* Separator optimization */
+  .separator,
+  [role="separator"] {
+    margin: 3pt 0 !important;
+  }
+
+  /* Signature blocks */
+  .h-12,
+  .h-10 {
+    height: 25pt !important;
+  }
+
+  /* Minimum heights for text areas */
+  .min-h-\[60px\] {
+    min-height: 30pt !important;
+  }
+
+  .min-h-\[40px\] {
+    min-height: 20pt !important;
+  }
+
+  /* ========== FINE-TUNING ========== */
+  /* Overall scale adjustment for perfect fit */
+  body {
+    transform: scale(0.92);
+    transform-origin: top left;
+  }
+
+  /* Padding adjustments for sections */
+  .p-4 {
+    padding: 5pt !important;
+  }
+
+  .p-3 {
+    padding: 4pt !important;
+  }
+
+  .p-2 {
+    padding: 3pt !important;
+  }
+
+  .py-2 {
+    padding-top: 3pt !important;
+    padding-bottom: 3pt !important;
+  }
+
+  .py-1 {
+    padding-top: 2pt !important;
+    padding-bottom: 2pt !important;
+  }
+
+  /* Margin adjustments */
+  .mb-4 {
+    margin-bottom: 5pt !important;
+  }
+
+  .mb-3 {
+    margin-bottom: 4pt !important;
+  }
+
+  .mb-2 {
+    margin-bottom: 3pt !important;
+  }
+
+  .mb-1 {
+    margin-bottom: 2pt !important;
+  }
+
+  .mt-4 {
+    margin-top: 5pt !important;
+  }
+
+  .mt-2 {
+    margin-top: 3pt !important;
+  }
+
+  .mt-1 {
+    margin-top: 2pt !important;
+  }
+
+  /* ========== BROWSER-SPECIFIC FIXES ========== */
+  /* Chrome/Edge specific */
+  @supports (-webkit-appearance: none) {
+    body {
+      zoom: 0.92;
+    }
+  }
+
+  /* Firefox specific */
+  @-moz-document url-prefix() {
+    body {
+      transform: scale(0.92);
+      transform-origin: top left;
+    }
+  }
+
+  /* Safari specific */
+  @supports (-webkit-hyphens: none) {
+    body {
+      zoom: 0.92;
+    }
+  }
+
+  /* ========== ENSURE ALL CONTENT VISIBLE ========== */
+  /* Remove any overflow hidden */
+  * {
+    overflow: visible !important;
+  }
+
+  /* Ensure flex items don't shrink */
+  .flex > * {
+    flex-shrink: 0 !important;
+  }
+
+  /* Grid items maintain full size */
+  .grid > * {
+    min-width: 0 !important;
+  }
+
+  /* ========== FINAL TWEAKS ========== */
+  /* Leading adjustments for dense text */
+  .leading-tight {
+    line-height: 1.15 !important;
+  }
+
+  .leading-relaxed {
+    line-height: 1.25 !important;
+  }
+
+  /* Font weight for better print visibility */
+  .font-medium {
+    font-weight: 500 !important;
+  }
+
+  .font-semibold {
+    font-weight: 600 !important;
+  }
+
+  .font-bold {
+    font-weight: 700 !important;
+  }
+
+  /* Rounded corners can remain for aesthetic */
+  .rounded-md {
+    border-radius: 2pt !important;
+  }
+
+  /* Footer spacing reduction */
+  .pt-3.print\:pt-2 {
+    padding-top: 2pt !important;
+  }
+
+  .border-t.pt-3 {
+    padding-top: 2pt !important;
+  }
+
+  /* ========== ORPHANS & WIDOWS ========== */
+  /* Prevent orphans and widows */
+  p, div {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* ========== ACCESSIBILITY ========== */
+  /* Ensure sufficient contrast for print */
+  a {
+    color: #000 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Remove interactive states */
+  button,
+  a,
+  [role="button"] {
+    cursor: default !important;
+    pointer-events: none !important;
+  }
+}
+
+/* ===============================
+   PRINT PREVIEW STYLES (Optional)
+   For testing print layout on screen
+================================ */
+@media screen {
+  .print-preview-mode .print-container {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: 12mm 10mm;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    background: white;
+  }
+
+  .print-preview-mode body {
+    background: #e5e5e5;
+  }
+}
+
+/* ===============================
+   UTILITY CLASSES
+================================ */
+.print-only {
+  display: none;
+}
+
+@media print {
+  .print-only {
+    display: block !important;
+  }
+
+  .screen-only {
+    display: none !important;
+  }
+}
